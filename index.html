@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 32 – Letter Petition Generator</title>
+    <meta name="description" content="Generate a Letter Petition under Article 32 to the Supreme Court of India, pre-filled and ready to send from your own Gmail.">
+    <style>
+        :root {
+            --bg: #f4f4f9;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --muted: #555;
+            --faint: #777;
+            --border: #ccc;
+            --accent: #1a4d8f; /* constitutional blue */
+            --accent-hover: #143a6b;
+            --send: #d93025;
+            --send-hover: #b3261e;
+            --tip-bg: #fff8e1;
+            --tip-border: #ffc107;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+        .container {
+            background-color: var(--card);
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        h1 {
+            margin: 0 0 4px;
+            color: var(--accent);
+            font-size: 24px;
+            text-align: center;
+        }
+        .sub {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0 0 20px;
+        }
+        p.description {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+        .form-group { margin-bottom: 16px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        label .opt { font-weight: normal; color: var(--faint); font-size: 12px; }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        textarea { resize: vertical; }
+        .tip {
+            background: var(--tip-bg);
+            border-left: 4px solid var(--tip-border);
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #5f4b00;
+            margin: 18px 0;
+        }
+        .tip strong { display: block; margin-bottom: 4px; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--send);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: var(--send-hover); }
+        .preview-toggle {
+            background: none;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            margin-top: 10px;
+            font-weight: normal;
+            font-size: 14px;
+            padding: 10px;
+        }
+        .preview-toggle:hover { background: #eef3fa; }
+        #preview {
+            display: none;
+            white-space: pre-wrap;
+            background: #f8f9fb;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 13px;
+            margin-top: 12px;
+            color: #333;
+        }
+        .note {
+            font-size: 12px;
+            color: var(--faint);
+            margin-top: 18px;
+        }
+        .recipient {
+            font-size: 12px;
+            color: var(--faint);
+            text-align: center;
+            margin-top: 6px;
+        }
+        .disclaimer {
+            font-size: 11px;
+            color: var(--faint);
+            border-top: 1px solid #eee;
+            margin-top: 22px;
+            padding-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Letter Petition Generator</h1>
+        <p class="sub">Article 32 · Epistolary Jurisdiction · Supreme Court of India</p>
+
+        <p class="description">
+            Fill in your details below and click <strong>Open in Gmail</strong>. A petition to the
+            Supreme Court of India will be pre-filled in your own Gmail — review it, attach any evidence,
+            and send it yourself. Nothing is stored or sent automatically.
+        </p>
+
+        <div class="form-group">
+            <label for="name">Your Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="address">Your Address</label>
+            <textarea id="address" rows="3" placeholder="Enter your full postal address"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Your Email <span class="opt">(for signature — optional)</span></label>
+            <input type="email" id="email" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Your Phone <span class="opt">(optional)</span></label>
+            <input type="text" id="phone" placeholder="Contact number">
+        </div>
+
+        <div class="form-group">
+            <label for="idProof">ID Proof Details <span class="opt">(optional)</span></label>
+            <input type="text" id="idProof" placeholder="e.g., Aadhaar / Voter ID number">
+        </div>
+
+        <div class="form-group">
+            <label for="evidence">Evidence You Have <span class="opt">(optional)</span></label>
+            <textarea id="evidence" rows="3" placeholder="Briefly describe your proof — dates, places, incidents, and any links to photos/videos you'll attach."></textarea>
+        </div>
+
+        <div class="tip">
+            <strong>📎 Add your proof</strong>
+            Gmail can't attach files through a link. After Gmail opens, please attach your
+            <strong>screenshots (SS)</strong> or <strong>raw / unedited video</strong> using the
+            paperclip (📎) icon before you hit Send. Original, un-cropped media is far more credible to the Court.
+        </div>
+
+        <button onclick="generateGmailLink()">Open in Gmail</button>
+        <button class="preview-toggle" onclick="togglePreview()">Preview the letter</button>
+        <p class="recipient">Sends to the verified Supreme Court Registrar: supremecourt@nic.in</p>
+
+        <div id="preview"></div>
+
+        <p class="note">
+            Note: This uses the Supreme Court's <em>Epistolary Jurisdiction</em> — the practice of treating a
+            letter to the Chief Justice of India as a petition under Article 32.
+        </p>
+
+        <p class="disclaimer">
+            This is a citizen tool, not affiliated with the Supreme Court of India or any government body.
+            It only opens a pre-filled draft in your own Gmail; you review and send it. This is not legal advice —
+            for a formal PIL, consult an advocate.
+        </p>
+    </div>
+
+    <script>
+        function buildBody() {
+            const name = document.getElementById('name').value.trim() || '[Your name here]';
+            const address = document.getElementById('address').value.trim() || '[Your address here]';
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const idProof = document.getElementById('idProof').value.trim() || '[Aadhaar / Voter ID number]';
+            const evidence = document.getElementById('evidence').value.trim();
+
+            let signature = `Yours sincerely,\nName: ${name}\nAddress: ${address}`;
+            if (email) signature += `\nEmail: ${email}`;
+            if (phone) signature += `\nPhone: ${phone}`;
+            signature += `\nID Proof: ${idProof}`;
+
+            const evidenceBlock = evidence
+                ? `\nEvidence in support of this petition:\n${evidence}\n(Relevant screenshots and unedited video are attached to this email.)\n`
+                : `\n(Relevant screenshots and unedited video, if any, are attached to this email.)\n`;
+
+            return `To,
+The Hon'ble Chief Justice of India,
+Supreme Court of India, New Delhi.
+
+Subject: Letter Petition under Article 32 for Violation of Fundamental Rights (Articles 19 and 21).
+
+Respected Chief Justice of India,
+
+I am writing to bring to your urgent attention the ongoing violation of Fundamental Rights guaranteed under Article 19(1)(a) [Freedom of Speech and Expression] and Article 19(1)(b) [Right to Assemble Peaceably and Without Arms] of the Constitution of India.
+
+Citizens attempting to engage in peaceful, democratic protests are facing excessive force, arbitrary invocation of Section 163 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (formerly Section 144 CrPC), and state inaction despite continuous peaceful demonstrations. Such treatment also endangers the right to life and personal liberty guaranteed under Article 21.
+${evidenceBlock}
+I humbly request the Hon'ble Supreme Court to treat this communication as a Letter Petition under Article 32 and to issue appropriate directions to protect our constitutional rights and democratic values.
+
+${signature}`;
+        }
+
+        function generateGmailLink() {
+            // Verified official Supreme Court of India correspondence address.
+            const to = 'supremecourt@nic.in';
+            const subject = 'Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)';
+            const body = buildBody();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank');
+        }
+
+        function togglePreview() {
+            const el = document.getElementById('preview');
+            if (el.style.display === 'block') {
+                el.style.display = 'none';
+            } else {
+                el.textContent = buildBody();
+                el.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
