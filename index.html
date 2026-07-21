@@ -129,6 +129,14 @@
             text-align: center;
             margin-top: 6px;
         }
+        .counter {
+            text-align: center;
+            margin: 16px 0 0;
+            font-size: 14px;
+            color: var(--accent);
+        }
+        .counter strong { font-size: 20px; }
+        .counter .lbl { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; }
         .disclaimer {
             font-size: 11px;
             color: var(--faint);
@@ -191,6 +199,11 @@
         <button class="preview-toggle" onclick="togglePreview()">Preview the letter</button>
         <p class="recipient">Sends to: supremecourt@nic.in (verified Registrar) and pil-cell@sci.nic.in (PIL Cell)</p>
 
+        <p class="counter" id="counter" style="display:none;">
+            <strong id="counterValue">0</strong>
+            <span class="lbl">petitions generated through this page</span>
+        </p>
+
         <div id="preview"></div>
 
         <p class="note">
@@ -206,6 +219,40 @@
     </div>
 
     <script>
+        // Public, anonymous counter of petitions generated. Records only an
+        // incrementing number via a free counter service (abacus.jasoncameron.dev):
+        // no names, addresses, or letter content are ever sent to it.
+        const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+        const COUNTER_NS = 'article-32-petitions-pprince33';
+        const COUNTER_KEY = 'count';
+
+        function showCount(n) {
+            document.getElementById('counterValue').textContent = Number(n).toLocaleString('en-IN');
+            document.getElementById('counter').style.display = 'block';
+        }
+
+        async function loadCount() {
+            try {
+                const res = await fetch(`${COUNTER_BASE}/get/${COUNTER_NS}/${COUNTER_KEY}`);
+                const data = await res.json();
+                showCount(typeof data.value === 'number' ? data.value : 0);
+            } catch (e) {
+                // Counter service unavailable — just don't show the counter.
+            }
+        }
+
+        async function incrementCount() {
+            try {
+                const res = await fetch(`${COUNTER_BASE}/hit/${COUNTER_NS}/${COUNTER_KEY}`);
+                const data = await res.json();
+                if (typeof data.value === 'number') showCount(data.value);
+            } catch (e) {
+                // Ignore counter failures — never block the petition.
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadCount);
+
         function buildBody() {
             const name = document.getElementById('name').value.trim() || '[Your name here]';
             const address = document.getElementById('address').value.trim() || '[Your address here]';
@@ -286,6 +333,7 @@ ${signature}`;
             const body = buildBody();
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             window.open(gmailUrl, '_blank');
+            incrementCount();
         }
 
         function togglePreview() {

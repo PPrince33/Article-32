@@ -47,6 +47,23 @@ generator will not open Gmail until both are filled. All other fields are option
 - **Article 21** – Right to life and personal liberty.
 - **Section 163, Bharatiya Nagarik Suraksha Sanhita, 2023** – successor to Section 144 CrPC.
 
+## Petition counter
+
+The page shows a public tally of **petitions generated through this page**. It increments only when a
+visitor clicks **Open in Gmail** (not on page load), and records an **anonymous +1 only** — no names,
+addresses, or letter content. It uses the free [Abacus](https://abacus.jasoncameron.dev) counter
+service (namespace `article-32-petitions-pprince33`, key `count`).
+
+Caveats:
+- It counts *petitions generated*, **not confirmed sends** — the actual "Send" happens inside Gmail,
+  which this page cannot see.
+- The counter is public and can be inflated by repeat clicks or bots; treat it as a rough indicator.
+- If the counter service is unavailable, the number is simply hidden and the petition still works.
+
+To reset or self-host the count later (e.g. a Google Apps Script + Sheet under your own account, which
+keeps the data within Google — already in the loop since the tool opens Gmail), swap the
+`COUNTER_BASE`/`incrementCount`/`loadCount` logic in `index.html`.
+
 ## Disclaimer
 
 This is a citizen-built tool, **not affiliated** with the Supreme Court of India or any government body.
