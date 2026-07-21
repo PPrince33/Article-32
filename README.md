@@ -17,14 +17,21 @@ only ever a draft until the user personally sends it.
 
 ## Recipient
 
-The petition is addressed to the **verified** official correspondence address of the Supreme Court
-Registrar:
+The petition is addressed to:
 
-- `supremecourt@nic.in` — The Registrar, Supreme Court of India, Tilak Marg, New Delhi-110001
-  (listed on sci.gov.in and india.gov.in).
+- `supremecourt@nic.in` — **verified** official correspondence address of the Registrar, Supreme Court
+  of India, Tilak Marg, New Delhi-110001 (listed on sci.gov.in and india.gov.in).
+- `pil-cell@sci.nic.in` — the Public Interest Litigation (PIL) Cell of the Supreme Court, used for
+  letter-petitions and PIL correspondence.
 
-> An earlier draft also listed `pil-cell@sci.nic.in`. That address could not be verified against any
-> official source, so it was removed to avoid the whole email bouncing.
+> Note: `pil-cell@sci.nic.in` could not be independently confirmed on a public official page; it is
+> included as a PIL-specific address. Because both addresses are used, a bounce on one does not stop
+> delivery to the other.
+
+## Required fields
+
+**Name and Address are mandatory.** The Supreme Court does not entertain anonymous petitions, so the
+generator will not open Gmail until both are filled. All other fields are optional.
 
 ## Legal references (as used in the letter)
 

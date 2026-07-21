@@ -63,6 +63,8 @@
             font-size: 14px;
         }
         label .opt { font-weight: normal; color: var(--faint); font-size: 12px; }
+        label .req { color: var(--send); }
+        input.invalid, textarea.invalid { border-color: var(--send); background: #fff5f4; }
         input[type="text"], input[type="email"], textarea {
             width: 100%;
             padding: 10px;
@@ -148,13 +150,14 @@
         </p>
 
         <div class="form-group">
-            <label for="name">Your Full Name</label>
-            <input type="text" id="name" placeholder="Enter your full name">
+            <label for="name">Your Full Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
         </div>
 
         <div class="form-group">
-            <label for="address">Your Address</label>
-            <textarea id="address" rows="3" placeholder="Enter your full postal address"></textarea>
+            <label for="address">Your Address <span class="req">*</span></label>
+            <textarea id="address" rows="3" placeholder="Enter your full postal address" required></textarea>
+            <p style="font-size:12px;color:var(--faint);margin:6px 0 0;">Required — the Supreme Court does not entertain anonymous petitions.</p>
         </div>
 
         <div class="form-group">
@@ -186,7 +189,7 @@
 
         <button onclick="generateGmailLink()">Open in Gmail</button>
         <button class="preview-toggle" onclick="togglePreview()">Preview the letter</button>
-        <p class="recipient">Sends to the verified Supreme Court Registrar: supremecourt@nic.in</p>
+        <p class="recipient">Sends to: supremecourt@nic.in (verified Registrar) and pil-cell@sci.nic.in (PIL Cell)</p>
 
         <div id="preview"></div>
 
@@ -237,9 +240,27 @@ I humbly request the Hon'ble Supreme Court to treat this communication as a Lett
 ${signature}`;
         }
 
+        function requireField(id) {
+            const el = document.getElementById(id);
+            if (!el.value.trim()) {
+                el.classList.add('invalid');
+                el.focus();
+                return false;
+            }
+            el.classList.remove('invalid');
+            return true;
+        }
+
         function generateGmailLink() {
-            // Verified official Supreme Court of India correspondence address.
-            const to = 'supremecourt@nic.in';
+            // Name and address are mandatory: the Court does not act on anonymous petitions.
+            const okAddress = requireField('address');
+            const okName = requireField('name');
+            if (!okName || !okAddress) {
+                alert('Please enter your name and address — the Supreme Court does not entertain anonymous petitions.');
+                return;
+            }
+            // supremecourt@nic.in is the verified Registrar address; pil-cell@sci.nic.in is the PIL Cell.
+            const to = 'supremecourt@nic.in,pil-cell@sci.nic.in';
             const subject = 'Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)';
             const body = buildBody();
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
