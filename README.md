@@ -6,6 +6,12 @@ to the Supreme Court of India and open it, pre-filled, in their own Gmail.
 It relies on the Court's **Epistolary Jurisdiction** — the established practice of treating a
 letter addressed to the Chief Justice of India as a petition under Article 32.
 
+The current letter concerns the **"Chalo Sansad" student march on 20 July 2026** and the alleged
+police baton charge, tear gas, arbitrary invocation of Section 163 BNSS, and internet shutdown, citing
+*Mazdoor Kisan Shakti Sangathan v. Union of India* (2018) on blanket prohibitory orders. It asks the
+Court for suo motu cognizance, an independent inquiry, guidelines on Section 163 BNSS, and relief for
+the injured.
+
 ## How it works
 
 1. The user fills in their name, address, and (optionally) contact/ID details and a description of any evidence.

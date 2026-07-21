@@ -214,28 +214,49 @@
             const idProof = document.getElementById('idProof').value.trim() || '[Aadhaar / Voter ID number]';
             const evidence = document.getElementById('evidence').value.trim();
 
-            let signature = `Yours sincerely,\nName: ${name}\nAddress: ${address}`;
+            let signature = `Yours faithfully,\nName: ${name}\nAddress: ${address}`;
             if (email) signature += `\nEmail: ${email}`;
             if (phone) signature += `\nPhone: ${phone}`;
             signature += `\nID Proof: ${idProof}`;
 
             const evidenceBlock = evidence
-                ? `\nEvidence in support of this petition:\n${evidence}\n(Relevant screenshots and unedited video are attached to this email.)\n`
-                : `\n(Relevant screenshots and unedited video, if any, are attached to this email.)\n`;
+                ? `\n6. Evidence in Support\n${evidence}\nRelevant screenshots and unedited video of the incident are attached to this email.\n`
+                : `\n6. Evidence in Support\nRelevant screenshots and unedited video of the incident, if any, are attached to this email.\n`;
 
             return `To,
 The Hon'ble Chief Justice of India,
-Supreme Court of India, New Delhi.
+And His Companion Justices,
+Supreme Court of India, Tilak Marg, New Delhi - 110001.
 
-Subject: Letter Petition under Article 32 for Violation of Fundamental Rights (Articles 19 and 21).
+Subject: Letter Petition under Article 32 of the Constitution of India seeking urgent judicial intervention against police brutality, arbitrary internet shutdowns, and the misuse of Section 163 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) during peaceful student protests on July 20, 2026.
 
-Respected Chief Justice of India,
+Respected Chief Justice and Companion Judges,
 
-I am writing to bring to your urgent attention the ongoing violation of Fundamental Rights guaranteed under Article 19(1)(a) [Freedom of Speech and Expression] and Article 19(1)(b) [Right to Assemble Peaceably and Without Arms] of the Constitution of India.
+1. Locus Standi & Public Interest
+I am submitting this communication pro bono publico to draw this Hon'ble Court's attention to the egregious violation of the Fundamental Rights of thousands of students and youth. The petitioner has no personal, financial, or political interest in this matter, and approaches this Court as a concerned citizen witnessing the suppression of democratic voices.
 
-Citizens attempting to engage in peaceful, democratic protests are facing excessive force, arbitrary invocation of Section 163 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (formerly Section 144 CrPC), and state inaction despite continuous peaceful demonstrations. Such treatment also endangers the right to life and personal liberty guaranteed under Article 21.
+2. Context of the Incident
+On July 20, 2026, thousands of students, professionals, and youth gathered for the "Chalo Sansad" march from Jantar Mantar towards Parliament. The demonstrators were peacefully demanding accountability for systemic failures in the education system, specifically seeking justice for the recent NEET-UG examination irregularities and paper leaks.
+
+3. Unconstitutional Police Misbehavior and Excessive Force
+Instead of facilitating a democratic expression of dissent, the state machinery resorted to draconian measures to stifle the youth:
+- Arbitrary Invocation of Section 163 BNSS: The Delhi Police imposed blanket prohibitory orders under Section 163 of the BNSS (formerly Section 144 CrPC) across the New Delhi district. As established by this Hon'ble Court in Mazdoor Kisan Shakti Sangathan v. Union of India (2018), such blanket prohibitions on peaceful assembly go further than necessary and essentially convert a permission-based restriction into an outright ban.
+- Disproportionate Force: When the crowds breached barricades, heavily armed police personnel responded with unprovoked aggression, deploying tear gas shells and conducting a severe baton charge (lathi charge) against unarmed students.
+- Digital Suppression: To stifle the dissemination of visuals and suppress the reality of the police crackdown, an internet shutdown was imposed in the central Delhi area.
+
+4. Violation of Fundamental Rights
+The aforementioned police actions constitute a direct assault on the constitutional fabric of our nation:
+- Article 19(1)(a) & 19(1)(b): The citizens' fundamental right to freedom of speech and expression, and the right to assemble peaceably without arms, were violently curtailed.
+- Article 21: The unprovoked physical assault on peaceful youth endangers their right to life and personal liberty, which guarantees the right to live with dignity and safety from arbitrary state-sponsored violence.
+
+5. Prayer for Relief
+As the ultimate custodian of the Constitution and the protector of civil liberties, I humbly beseech this Hon'ble Court to treat this communication as a Writ Petition under Article 32 and graciously issue the following directions:
+a. Take suo motu cognizance of the disproportionate police violence and internet shutdown deployed against protesting students on July 20, 2026.
+b. Direct an independent judicial or magisterial inquiry into the police excesses to fix accountability on the erring officials.
+c. Issue clear, binding guidelines to law enforcement agencies regarding the strict thresholds for invoking Section 163 of the BNSS, ensuring it is not weaponized to mechanically suppress democratic dissent.
+d. Direct the concerned authorities to provide free medical treatment and adequate compensation to the individuals injured during the baton charge.
 ${evidenceBlock}
-I humbly request the Hon'ble Supreme Court to treat this communication as a Letter Petition under Article 32 and to issue appropriate directions to protect our constitutional rights and democratic values.
+I pray for your urgent intervention to restore the faith of the youth in the rule of law and to protect our constitutional democracy.
 
 ${signature}`;
         }
@@ -261,7 +282,7 @@ ${signature}`;
             }
             // supremecourt@nic.in is the verified Registrar address; pil-cell@sci.nic.in is the PIL Cell.
             const to = 'supremecourt@nic.in,pil-cell@sci.nic.in';
-            const subject = 'Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)';
+            const subject = 'Letter Petition under Article 32 - Police brutality, internet shutdown & misuse of Section 163 BNSS during peaceful student protests on 20 July 2026';
             const body = buildBody();
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             window.open(gmailUrl, '_blank');
